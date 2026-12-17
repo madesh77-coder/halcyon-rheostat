@@ -1023,7 +1023,7 @@
       this.drawStars(app.lastStarCount);
       ctx.fillStyle = "#a8beb8";
       ctx.font = "12px Trebuchet MS";
-      ctx.fillText("TIME " + this.formatTime(app.engine.time) + "     ·     PEAK PRESSURE " + Math.round(app.engine.peakPressure), 480, 329);
+      ctx.fillText("SCORE " + app.engine.score + "   ·   TIME " + this.formatTime(app.engine.time) + "   ·   PEAK " + Math.round(app.engine.peakPressure) + "%", 480, 329);
       ctx.fillStyle = palette.glow;
       ctx.font = "bold 13px Trebuchet MS";
       ctx.fillText("ENTER OR CLICK FOR NEXT PHASE", 480, 378);
