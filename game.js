@@ -287,6 +287,10 @@
         }
         this.audio.event("delivery");
         this.emit("delivery", { delivered: this.delivered, quota: this.phase.quota, combo: this.combo, score: this.score });
+        for (var sp = 0; sp < 6; sp++) {
+          var ang = -Math.PI * 0.8 + (sp / 5) * Math.PI * 0.6;
+          this.shards.push({ x: pod.x, y: 120, vx: Math.cos(ang) * 70, vy: Math.sin(ang) * 70 - 30, life: 0.45, color: "#9ce6d4" });
+        }
       }
     }
     if (hasA && hasB) this.fail("Pods from belts A and B collided in the junction.");
