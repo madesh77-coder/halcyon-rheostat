@@ -5,9 +5,17 @@
     this.context = null;
     this.master = null;
     this.muted = false;
+    this.volume = 0.24;
     this.humOscillators = [];
     this.humGain = null;
   }
+
+  AudioSystem.prototype.setVolume = function (value) {
+    this.volume = Math.max(0, Math.min(1, value));
+    if (this.master && !this.muted) {
+      this.master.gain.setTargetAtTime(this.volume, this.context.currentTime, 0.02);
+    }
+  };
 
   AudioSystem.prototype.unlock = function () {
     var AudioContextClass = root.AudioContext || root.webkitAudioContext;
@@ -15,7 +23,7 @@
     if (!this.context) {
       this.context = new AudioContextClass();
       this.master = this.context.createGain();
-      this.master.gain.value = this.muted ? 0 : 0.24;
+      this.master.gain.value = this.muted ? 0 : this.volume;
       this.master.connect(this.context.destination);
       this.startAmbience();
     }
