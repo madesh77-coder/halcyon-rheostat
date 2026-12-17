@@ -5,10 +5,21 @@
     this.context = null;
     this.master = null;
     this.muted = false;
+    this.musicMuted = false;
     this.volume = 0.24;
+    this.musicVolume = 0.35;
     this.humOscillators = [];
     this.humGain = null;
+    this.musicGain = null;
+    this.musicTimer = null;
   }
+
+  AudioSystem.prototype.setMusicMuted = function (muted) {
+    this.musicMuted = !!muted;
+    if (this.musicGain && this.context) {
+      this.musicGain.gain.setTargetAtTime(this.musicMuted ? 0 : this.musicVolume, this.context.currentTime, 0.05);
+    }
+  };
 
   AudioSystem.prototype.setVolume = function (value) {
     this.volume = Math.max(0, Math.min(1, value));
@@ -26,6 +37,7 @@
       this.master.gain.value = this.muted ? 0 : this.volume;
       this.master.connect(this.context.destination);
       this.startAmbience();
+      this.startMusic();
     }
     if (this.context.state === "suspended") this.context.resume();
   };
@@ -44,6 +56,33 @@
     gain.connect(this.master);
     oscillator.start(now);
     oscillator.stop(now + duration + 0.02);
+  };
+
+  AudioSystem.prototype.startMusic = function () {
+    if (!this.context || this.musicTimer) return;
+    var context = this.context;
+    this.musicGain = context.createGain();
+    this.musicGain.gain.value = this.musicMuted ? 0 : this.musicVolume;
+    this.musicGain.connect(this.master);
+    var notes = [220, 261.63, 293.66, 329.63, 392.0, 329.63, 293.66, 261.63];
+    var step = 0;
+    var self = this;
+    this.musicTimer = root.setInterval(function () {
+      if (!self.context || self.muted || self.musicMuted || self.context.state !== "running") return;
+      var now = self.context.currentTime;
+      var osc = self.context.createOscillator();
+      var g = self.context.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(notes[step % notes.length], now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.028, now + 0.08);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.3);
+      osc.connect(g);
+      g.connect(self.musicGain);
+      osc.start(now);
+      osc.stop(now + 1.35);
+      step++;
+    }, 1400);
   };
 
   AudioSystem.prototype.startAmbience = function () {
