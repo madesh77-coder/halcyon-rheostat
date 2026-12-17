@@ -27,6 +27,8 @@
     this.delivered = 0;
     this.combo = 0;
     this.maxCombo = 0;
+    this.objectiveNotice = "";
+    this.objectiveNoticeTimer = 0;
     this.pressure = this.features.pressureStart || CONFIG.initialPressure;
     this.peakPressure = this.pressure;
     this.resistance = { A: CONFIG.initialResistance, B: CONFIG.initialResistance };
@@ -258,6 +260,14 @@
         this.delivered++;
         this.combo++;
         if (this.combo > this.maxCombo) this.maxCombo = this.combo;
+        var half = Math.ceil(this.phase.quota / 2);
+        if (this.delivered === half && half < this.phase.quota) {
+          this.objectiveNotice = "HALFWAY TO QUOTA (" + this.delivered + "/" + this.phase.quota + ")";
+          this.objectiveNoticeTimer = 2.0;
+        } else if (this.delivered === this.phase.quota - 1) {
+          this.objectiveNotice = "FINAL SALVAGE POD!";
+          this.objectiveNoticeTimer = 2.0;
+        }
         if (this.pressure < CONFIG.warningPressure) {
           this.pressure = Math.max(0, this.pressure - 1.2);
         }
@@ -270,6 +280,7 @@
   GameEngine.prototype.step = function (input, dt) {
     if (this.outcome) return;
     this.time += dt;
+    if (this.objectiveNoticeTimer > 0) this.objectiveNoticeTimer = Math.max(0, this.objectiveNoticeTimer - dt);
     this.elapsed += dt;
     this.ventFlash = Math.max(0, this.ventFlash - dt);
     this.shake = Math.max(0, this.shake - dt);

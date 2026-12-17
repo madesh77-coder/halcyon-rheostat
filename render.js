@@ -623,6 +623,17 @@
       ctx.font = "bold 10px Trebuchet MS";
       ctx.fillText("⚠ STATION " + engine.features.stickyStation + " STICKING SOON", 392, 94);
     }
+    if (engine.objectiveNoticeTimer > 0 && engine.objectiveNotice) {
+      ctx.fillStyle = "rgba(8,22,32,.84)";
+      ctx.fillRect(350, 128, 260, 26);
+      ctx.strokeStyle = palette.glow;
+      ctx.strokeRect(350.5, 128.5, 259, 25);
+      ctx.fillStyle = "#f2e7c9";
+      ctx.font = "bold 11px Trebuchet MS";
+      ctx.textAlign = "center";
+      ctx.fillText(engine.objectiveNotice, 480, 145);
+      ctx.textAlign = "left";
+    }
     if (app.debugUnlock) {
       ctx.fillStyle = "#ffc47e";
       ctx.font = "bold 9px Trebuchet MS";
@@ -928,7 +939,18 @@
       ctx.fillStyle = "#a7bdba";
       ctx.font = "12px Trebuchet MS";
       ctx.fillText("F2  DEBUG UNLOCK     ·     ESC  TITLE", 480, 408);
-      if (app.debugUnlock) {
+      if (engine.objectiveNoticeTimer > 0 && engine.objectiveNotice) {
+      ctx.fillStyle = "rgba(8,22,32,.84)";
+      ctx.fillRect(350, 128, 260, 26);
+      ctx.strokeStyle = palette.glow;
+      ctx.strokeRect(350.5, 128.5, 259, 25);
+      ctx.fillStyle = "#f2e7c9";
+      ctx.font = "bold 11px Trebuchet MS";
+      ctx.textAlign = "center";
+      ctx.fillText(engine.objectiveNotice, 480, 145);
+      ctx.textAlign = "left";
+    }
+    if (app.debugUnlock) {
         ctx.fillStyle = "#ffca87";
         ctx.fillText("DEBUG: ALL PHASES UNLOCKED", 480, 438);
       }
