@@ -373,6 +373,8 @@
     this.best = {};
     this.achievements = {};
     this.totalDelivered = 0;
+    this.achievementToast = "";
+    this.achievementToastTimer = 0;
     this.keys = Object.create(null);
     this.justPressed = Object.create(null);
     this.lastFrame = 0;
@@ -403,6 +405,8 @@
       this.best = {};
     this.achievements = {};
     this.totalDelivered = 0;
+    this.achievementToast = "";
+    this.achievementToastTimer = 0;
     }
   };
 
@@ -651,12 +655,24 @@
     return 1;
   };
 
+  CampaignApp.prototype.unlockAchievement = function (id, title) {
+    if (this.achievements[id]) return;
+    this.achievements[id] = true;
+    this.achievementToast = "ACHIEVEMENT: " + title;
+    this.achievementToastTimer = 3.0;
+  };
+
   CampaignApp.prototype.finishWin = function () {
     var index = this.engine.phaseIndex;
     var stars = this.computeStars();
     var timeBonus = Math.max(0, Math.round((this.engine.phase.duration - this.engine.time) * 15));
     var pressureBonus = Math.max(0, Math.round((100 - this.engine.peakPressure) * 4));
     this.engine.score += timeBonus + pressureBonus;
+    this.totalDelivered += this.engine.delivered;
+    this.unlockAchievement("first_shift", "First Shift");
+    if (this.engine.peakPressure < 50) this.unlockAchievement("cool_headed", "Cool Headed");
+    if (this.engine.maxCombo >= 5) this.unlockAchievement("combo_master", "Flow State");
+    if (stars >= 3) this.unlockAchievement("three_star", "Master Engineer");
     this.lastStarCount = stars;
     var old = this.best[PHASES[index].id];
     if (!old || stars > old.stars || (stars === old.stars && this.engine.score > (old.score || 0))) {

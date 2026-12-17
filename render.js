@@ -49,6 +49,18 @@
       ctx.fillStyle = "rgba(4,12,20," + (1 - app.screenFade).toFixed(2) + ")";
       ctx.fillRect(0, 0, this.width, this.height);
     }
+    if (app.achievementToastTimer > 0 && app.achievementToast) {
+      app.achievementToastTimer = Math.max(0, app.achievementToastTimer - 0.016);
+      ctx.fillStyle = "rgba(18,38,48,.92)";
+      ctx.fillRect(320, 14, 320, 30);
+      ctx.strokeStyle = "#f0dfb6";
+      ctx.strokeRect(320.5, 14.5, 319, 29);
+      ctx.fillStyle = "#f0dfb6";
+      ctx.font = "bold 11px Trebuchet MS";
+      ctx.textAlign = "center";
+      ctx.fillText(app.achievementToast, 480, 33);
+      ctx.textAlign = "left";
+    }
     ctx.restore();
   };
 
@@ -91,6 +103,18 @@
     this.drawEngineer(engine, palette);
     if (features.boss) this.drawBoss(engine, palette);
     this.drawAtmosphere(palette);
+    if (app.achievementToastTimer > 0 && app.achievementToast) {
+      app.achievementToastTimer = Math.max(0, app.achievementToastTimer - 0.016);
+      ctx.fillStyle = "rgba(18,38,48,.92)";
+      ctx.fillRect(320, 14, 320, 30);
+      ctx.strokeStyle = "#f0dfb6";
+      ctx.strokeRect(320.5, 14.5, 319, 29);
+      ctx.fillStyle = "#f0dfb6";
+      ctx.font = "bold 11px Trebuchet MS";
+      ctx.textAlign = "center";
+      ctx.fillText(app.achievementToast, 480, 33);
+      ctx.textAlign = "left";
+    }
     ctx.restore();
   };
 
@@ -297,7 +321,19 @@
         ctx.arc(0, 0, radius * (0.35 + swirl * 0.2), 0.3 + swirl, Math.PI * 1.65 + swirl);
         ctx.stroke();
       }
-      ctx.restore();
+      if (app.achievementToastTimer > 0 && app.achievementToast) {
+      app.achievementToastTimer = Math.max(0, app.achievementToastTimer - 0.016);
+      ctx.fillStyle = "rgba(18,38,48,.92)";
+      ctx.fillRect(320, 14, 320, 30);
+      ctx.strokeStyle = "#f0dfb6";
+      ctx.strokeRect(320.5, 14.5, 319, 29);
+      ctx.fillStyle = "#f0dfb6";
+      ctx.font = "bold 11px Trebuchet MS";
+      ctx.textAlign = "center";
+      ctx.fillText(app.achievementToast, 480, 33);
+      ctx.textAlign = "left";
+    }
+    ctx.restore();
     });
   };
 
@@ -377,7 +413,19 @@
       ctx.moveTo(0, 0);
       ctx.lineTo(7, 0);
       ctx.stroke();
-      ctx.restore();
+      if (app.achievementToastTimer > 0 && app.achievementToast) {
+      app.achievementToastTimer = Math.max(0, app.achievementToastTimer - 0.016);
+      ctx.fillStyle = "rgba(18,38,48,.92)";
+      ctx.fillRect(320, 14, 320, 30);
+      ctx.strokeStyle = "#f0dfb6";
+      ctx.strokeRect(320.5, 14.5, 319, 29);
+      ctx.fillStyle = "#f0dfb6";
+      ctx.font = "bold 11px Trebuchet MS";
+      ctx.textAlign = "center";
+      ctx.fillText(app.achievementToast, 480, 33);
+      ctx.textAlign = "left";
+    }
+    ctx.restore();
       ctx.fillStyle = "#e7d6a5";
       ctx.font = "bold 11px Trebuchet MS";
       ctx.fillText(name, x - 3, y - 33);
@@ -439,7 +487,19 @@
       ctx.moveTo(-4, -6);
       ctx.lineTo(3, -6);
       ctx.stroke();
-      ctx.restore();
+      if (app.achievementToastTimer > 0 && app.achievementToast) {
+      app.achievementToastTimer = Math.max(0, app.achievementToastTimer - 0.016);
+      ctx.fillStyle = "rgba(18,38,48,.92)";
+      ctx.fillRect(320, 14, 320, 30);
+      ctx.strokeStyle = "#f0dfb6";
+      ctx.strokeRect(320.5, 14.5, 319, 29);
+      ctx.fillStyle = "#f0dfb6";
+      ctx.font = "bold 11px Trebuchet MS";
+      ctx.textAlign = "center";
+      ctx.fillText(app.achievementToast, 480, 33);
+      ctx.textAlign = "left";
+    }
+    ctx.restore();
     });
   };
 
@@ -468,7 +528,19 @@
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-      ctx.restore();
+      if (app.achievementToastTimer > 0 && app.achievementToast) {
+      app.achievementToastTimer = Math.max(0, app.achievementToastTimer - 0.016);
+      ctx.fillStyle = "rgba(18,38,48,.92)";
+      ctx.fillRect(320, 14, 320, 30);
+      ctx.strokeStyle = "#f0dfb6";
+      ctx.strokeRect(320.5, 14.5, 319, 29);
+      ctx.fillStyle = "#f0dfb6";
+      ctx.font = "bold 11px Trebuchet MS";
+      ctx.textAlign = "center";
+      ctx.fillText(app.achievementToast, 480, 33);
+      ctx.textAlign = "left";
+    }
+    ctx.restore();
     });
     ctx.globalAlpha = 1;
   };
@@ -515,6 +587,18 @@
     ctx.fillRect(-10, 2, 20, 3);
     ctx.fillStyle = "#d9f4d7";
     ctx.fillRect(2, 6, 2, 2);
+    if (app.achievementToastTimer > 0 && app.achievementToast) {
+      app.achievementToastTimer = Math.max(0, app.achievementToastTimer - 0.016);
+      ctx.fillStyle = "rgba(18,38,48,.92)";
+      ctx.fillRect(320, 14, 320, 30);
+      ctx.strokeStyle = "#f0dfb6";
+      ctx.strokeRect(320.5, 14.5, 319, 29);
+      ctx.fillStyle = "#f0dfb6";
+      ctx.font = "bold 11px Trebuchet MS";
+      ctx.textAlign = "center";
+      ctx.fillText(app.achievementToast, 480, 33);
+      ctx.textAlign = "left";
+    }
     ctx.restore();
   };
 
@@ -735,6 +819,18 @@
     ctx.moveTo(0, 0);
     ctx.lineTo(15, 0);
     ctx.stroke();
+    if (app.achievementToastTimer > 0 && app.achievementToast) {
+      app.achievementToastTimer = Math.max(0, app.achievementToastTimer - 0.016);
+      ctx.fillStyle = "rgba(18,38,48,.92)";
+      ctx.fillRect(320, 14, 320, 30);
+      ctx.strokeStyle = "#f0dfb6";
+      ctx.strokeRect(320.5, 14.5, 319, 29);
+      ctx.fillStyle = "#f0dfb6";
+      ctx.font = "bold 11px Trebuchet MS";
+      ctx.textAlign = "center";
+      ctx.fillText(app.achievementToast, 480, 33);
+      ctx.textAlign = "left";
+    }
     ctx.restore();
     ctx.fillStyle = "#d2e0d2";
     ctx.font = "bold 10px Trebuchet MS";
