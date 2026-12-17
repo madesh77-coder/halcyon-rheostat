@@ -700,6 +700,11 @@
     ctx.font = "10px Trebuchet MS";
     ctx.textAlign = "center";
     var prompt = engine.nearestStation() ? "Q / E OR WHEEL · ADJUST NEARBY DIAL" : "A / D MOVE    SPACE / W JUMP    P PAUSE    R RESTART    M MUTE";
+    if (engine.phaseIndex === 0 && engine.time < 12) {
+      if (Math.abs(engine.player.x - 116) < 25) prompt = "TUTORIAL: PRESS A / D OR ARROWS TO WALK";
+      else if (engine.nearestStation()) prompt = "TUTORIAL: PRESS Q / E TO TUNE THE RHEOSTAT";
+      else prompt = "TUTORIAL: PRESS SPACE TO JUMP ACROSS THE GAP";
+    }
     if (engine.features.vent && engine.nearVent()) prompt = "F BLEEDS PRESSURE    ·    Q / E ADJUST DIALS";
     ctx.fillText(prompt, 480, 504);
     ctx.textAlign = "left";
