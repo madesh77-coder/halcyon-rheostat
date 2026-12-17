@@ -31,8 +31,9 @@
   };
 
   GameEngine.prototype.reset = function (phaseIndex) {
-    this.phaseIndex = phaseIndex;
-    this.phase = PHASES[phaseIndex];
+    var safeIndex = (typeof phaseIndex === "number" && isFinite(phaseIndex)) ? Math.max(0, Math.min(PHASES.length - 1, Math.floor(phaseIndex))) : 0;
+    this.phaseIndex = safeIndex;
+    this.phase = PHASES[safeIndex];
     this.features = this.phase.features;
     this.time = 0;
     this.elapsed = 0;
@@ -297,7 +298,7 @@
   };
 
   GameEngine.prototype.step = function (input, dt) {
-    if (this.outcome) return;
+    if (this.outcome || !isFinite(dt) || dt <= 0) return;
     this.time += dt;
     if (this.objectiveNoticeTimer > 0) this.objectiveNoticeTimer = Math.max(0, this.objectiveNoticeTimer - dt);
     this.elapsed += dt;
