@@ -360,6 +360,8 @@
     this.menuItems = ["Play", "Instructions", "Settings", "Credits"];
     this.menuIndex = 0;
     this.menuHover = -1;
+    this.pauseItems = ["Resume", "Restart", "Main Menu"];
+    this.pauseIndex = 0;
     this.screenFade = 1;
     this.selectedLevel = 0;
     this.selectedPhase = 0;
@@ -488,6 +490,17 @@
           self.muted = !self.muted;
           self.audio.setMuted(self.muted);
         }
+      } else if (self.state === "pause") {
+        if (self.pointer.x >= 380 && self.pointer.x <= 580) {
+          for (var pi = 0; pi < self.pauseItems.length; pi++) {
+            var pTop = 276 + pi * 42;
+            if (self.pointer.y >= pTop && self.pointer.y <= pTop + 32) {
+              self.pauseIndex = pi;
+              self.activatePauseItem(pi);
+              break;
+            }
+          }
+        }
       } else if (self.state === "intro") {
         self.startPhase(self.selectedPhase);
       } else if (self.state === "win") {
@@ -563,9 +576,18 @@
       this.advanceAfterWin();
     } else if (this.state === "lose" && (key === "enter" || key === " ")) {
       this.startPhase(this.engine.phaseIndex);
-    } else if (this.state === "pause" && (key === "enter" || key === " ")) {
-      this.state = "play";
+    } else if (this.state === "pause") {
+      if (key === "arrowup" || key === "w") this.pauseIndex = (this.pauseIndex + this.pauseItems.length - 1) % this.pauseItems.length;
+      else if (key === "arrowdown" || key === "s") this.pauseIndex = (this.pauseIndex + 1) % this.pauseItems.length;
+      else if (key === "enter" || key === " ") this.activatePauseItem(this.pauseIndex);
     }
+  };
+
+  CampaignApp.prototype.activatePauseItem = function (index) {
+    var item = this.pauseItems[index];
+    if (item === "Resume") this.state = "play";
+    else if (item === "Restart") this.startPhase(this.engine.phaseIndex);
+    else if (item === "Main Menu") this.setState("title");
   };
 
   CampaignApp.prototype.startPhase = function (index) {
