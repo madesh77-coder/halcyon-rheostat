@@ -193,7 +193,7 @@
       });
     }
 
-    player.vy += CONFIG.gravity * dt;
+    player.vy = Math.min(720, player.vy + CONFIG.gravity * dt);
     player.x += player.vx * dt;
     player.y += player.vy * dt;
     player.onGround = false;
@@ -211,7 +211,9 @@
         break;
       }
     }
-    player.x = Math.max(-5, Math.min(936, player.x));
+    var maxX = CONFIG.width - CONFIG.playerWidth;
+    if (player.x < 0) { player.x = 0; if (player.vx < 0) player.vx = 0; }
+    else if (player.x > maxX) { player.x = maxX; if (player.vx > 0) player.vx = 0; }
     if (Math.abs(player.vx) > 10) player.walkCycle += Math.abs(player.vx) * dt * 0.055;
     if (player.y > 590) this.fail("You fell from the ledges into the retreating tide.");
   };
