@@ -314,6 +314,10 @@
     this.audio = new AudioSystem();
     this.engine = new GameEngine(this.audio);
     this.state = "title";
+    this.menuItems = ["Play", "Instructions", "Settings", "Credits"];
+    this.menuIndex = 0;
+    this.menuHover = -1;
+    this.screenFade = 1;
     this.selectedLevel = 0;
     this.selectedPhase = 0;
     this.unlocked = 0;
@@ -402,6 +406,10 @@
     }, { passive: false });
     this.canvas.addEventListener("pointermove", function (event) {
       self.updatePointer(event);
+      if (self.state === "title") {
+        self.menuHover = self.hitTestMenu(self.pointer.x, self.pointer.y);
+        if (self.menuHover >= 0) self.menuIndex = self.menuHover;
+      }
       if (self.pointer.down && self.pointer.dial && self.state === "play") {
         var station = self.pointer.dial;
         var centerX = station === "A" ? 248 : 713;
@@ -425,7 +433,18 @@
           self.pointer.dial = station;
         }
       } else if (self.state === "title") {
-        self.state = "levels";
+        var hit = self.hitTestMenu(self.pointer.x, self.pointer.y);
+        if (hit >= 0) {
+          self.menuIndex = hit;
+          self.activateMenuItem(hit);
+        }
+      } else if (self.state === "instructions" || self.state === "settings" || self.state === "credits") {
+        if (self.pointer.x >= 390 && self.pointer.x <= 570 && self.pointer.y >= 448 && self.pointer.y <= 488) {
+          self.setState("title");
+        } else if (self.state === "settings" && self.pointer.x >= 360 && self.pointer.x <= 600 && self.pointer.y >= 220 && self.pointer.y <= 260) {
+          self.muted = !self.muted;
+          self.audio.setMuted(self.muted);
+        }
       } else if (self.state === "intro") {
         self.startPhase(self.selectedPhase);
       } else if (self.state === "win") {
@@ -448,9 +467,36 @@
     this.pointer.y = (event.clientY - rect.top) * CONFIG.height / rect.height;
   };
 
+  CampaignApp.prototype.setState = function (nextState) {
+    this.state = nextState;
+    this.screenFade = 0;
+  };
+
+  CampaignApp.prototype.hitTestMenu = function (x, y) {
+    if (x < 370 || x > 590) return -1;
+    for (var i = 0; i < this.menuItems.length; i++) {
+      var top = 282 + i * 44;
+      if (y >= top && y <= top + 34) return i;
+    }
+    return -1;
+  };
+
+  CampaignApp.prototype.activateMenuItem = function (index) {
+    var item = this.menuItems[index];
+    if (item === "Play") this.setState("levels");
+    else if (item === "Instructions") this.setState("instructions");
+    else if (item === "Settings") this.setState("settings");
+    else if (item === "Credits") this.setState("credits");
+  };
+
   CampaignApp.prototype.handleScreenKey = function (key) {
-    if (this.state === "title" && (key === "enter" || key === " ")) this.state = "levels";
-    else if (this.state === "levels") {
+    if (this.state === "title") {
+      if (key === "arrowup" || key === "w") this.menuIndex = (this.menuIndex + this.menuItems.length - 1) % this.menuItems.length;
+      else if (key === "arrowdown" || key === "s") this.menuIndex = (this.menuIndex + 1) % this.menuItems.length;
+      else if (key === "enter" || key === " ") this.activateMenuItem(this.menuIndex);
+    } else if (this.state === "instructions" || this.state === "settings" || this.state === "credits") {
+      if (key === "escape" || key === "enter" || key === " ") this.setState("title");
+    } else if (this.state === "levels") {
       if (key === "arrowleft" || key === "a") this.selectedLevel = Math.max(0, this.selectedLevel - 1);
       if (key === "arrowright" || key === "d") this.selectedLevel = Math.min(4, this.selectedLevel + 1);
       if (key === "enter" || key === " ") {

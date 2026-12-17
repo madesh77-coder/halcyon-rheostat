@@ -37,10 +37,17 @@
       this.drawWorld(app, palette);
       this.drawTitleCard(app, palette);
     }
-    if (app.state !== "play" && app.state !== "title" && app.state !== "levels" && app.state !== "phases") {
+    if (app.state === "instructions" || app.state === "settings" || app.state === "credits") {
+      this.drawSubScreen(app, palette);
+    } else if (app.state !== "play" && app.state !== "title" && app.state !== "levels" && app.state !== "phases") {
       this.drawOverlay(app, palette);
     } else if (app.state === "levels" || app.state === "phases") {
       this.drawSelection(app, palette);
+    }
+    if (app.screenFade < 1) {
+      app.screenFade = Math.min(1, app.screenFade + 0.08);
+      ctx.fillStyle = "rgba(4,12,20," + (1 - app.screenFade).toFixed(2) + ")";
+      ctx.fillRect(0, 0, this.width, this.height);
     }
     ctx.restore();
   };
@@ -778,23 +785,89 @@
       ctx.textAlign = "center";
       ctx.fillStyle = "#d6e5d6";
       ctx.font = "12px Trebuchet MS";
-      ctx.fillText("A TIDEPOOL ENGINEER'S MOONLIT SHIFT", 480, 145);
+      ctx.fillText("A TIDEPOOL ENGINEER'S MOONLIT SHIFT", 480, 118);
       ctx.fillStyle = "#f0dfb6";
       ctx.font = "bold 43px Georgia, serif";
-      ctx.fillText("HALCYON", 480, 201);
+      ctx.fillText("HALCYON", 480, 174);
       ctx.font = "bold 25px Georgia, serif";
-      ctx.fillText("R H E O S T A T", 480, 235);
+      ctx.fillText("R H E O S T A T", 480, 208);
       ctx.fillStyle = "#c4d2c4";
       ctx.font = "13px Trebuchet MS";
-      ctx.fillText("Keep the salvage line moving. Keep the pressure down.", 480, 279);
-      ctx.fillStyle = palette.glow;
-      ctx.font = "bold 13px Trebuchet MS";
-      ctx.fillText("PRESS ENTER OR CLICK TO BEGIN", 480, 342);
+      ctx.fillText("Keep the salvage line moving. Keep the pressure down.", 480, 246);
+      var items = app.menuItems || ["Play", "Instructions", "Settings", "Credits"];
+      for (var i = 0; i < items.length; i++) {
+        var top = 282 + i * 44;
+        var active = i === app.menuIndex;
+        var hovered = i === app.menuHover;
+        ctx.fillStyle = active ? "rgba(136,193,177,.24)" : "rgba(18,34,44,.72)";
+        ctx.fillRect(370, top, 220, 34);
+        ctx.strokeStyle = active ? palette.glow : (hovered ? "#b5d6cc" : "rgba(162,199,188,.28)");
+        ctx.lineWidth = active ? 2 : 1;
+        ctx.strokeRect(370, top, 220, 34);
+        ctx.fillStyle = active ? "#f4e6c2" : "#c7d8d3";
+        ctx.font = active ? "bold 13px Trebuchet MS" : "13px Trebuchet MS";
+        ctx.fillText(items[i].toUpperCase(), 480, top + 22);
+      }
       ctx.fillStyle = "#91a9a7";
       ctx.font = "11px Trebuchet MS";
-      ctx.fillText("A / D MOVE     SPACE JUMP     Q / E TUNE     P PAUSE     M SOUND", 480, 385);
+      ctx.fillText("↑ / ↓ SELECT     ENTER OR CLICK TO OPEN     M SOUND", 480, 484);
       ctx.textAlign = "left";
     }
+  };
+
+  Renderer.prototype.drawSubScreen = function (app, palette) {
+    var ctx = this.ctx;
+    ctx.fillStyle = "rgba(4,13,22,.88)";
+    ctx.fillRect(0, 0, 960, 540);
+    ctx.strokeStyle = "rgba(165,204,193,.28)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(180, 76, 600, 424);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#f0dfb6";
+    ctx.font = "bold 26px Georgia, serif";
+    if (app.state === "instructions") {
+      ctx.fillText("INSTRUCTIONS", 480, 126);
+      ctx.fillStyle = "#d3e0d7";
+      ctx.font = "13px Trebuchet MS";
+      var lines = [
+        "1. Run along the cove catwalks (A / D or Arrow Keys) and jump (Space / W).",
+        "2. Stand near Rheostat Station A or B and tune resistance (Q / E or Mouse Wheel).",
+        "3. Higher resistance slows that belt; lower resistance speeds it up.",
+        "4. Prevent pods from colliding in the central junction.",
+        "5. Press F near the central vent to release excess steam pressure.",
+        "6. Deliver the target number of pods before pressure hits 100%."
+      ];
+      for (var i = 0; i < lines.length; i++) ctx.fillText(lines[i], 480, 184 + i * 36);
+    } else if (app.state === "settings") {
+      ctx.fillText("SETTINGS", 480, 126);
+      ctx.fillStyle = "rgba(25,46,58,.82)";
+      ctx.fillRect(360, 220, 240, 40);
+      ctx.strokeStyle = palette.glow;
+      ctx.strokeRect(360, 220, 240, 40);
+      ctx.fillStyle = "#e8e3cb";
+      ctx.font = "bold 13px Trebuchet MS";
+      ctx.fillText("AUDIO: " + (app.muted ? "MUTED" : "ON") + "  (CLICK OR M)", 480, 245);
+      ctx.fillStyle = "#9cb4b1";
+      ctx.font = "12px Trebuchet MS";
+      ctx.fillText("Press M anytime during gameplay to toggle sound.", 480, 302);
+    } else if (app.state === "credits") {
+      ctx.fillText("CREDITS", 480, 126);
+      ctx.fillStyle = "#d3e0d7";
+      ctx.font = "14px Trebuchet MS";
+      ctx.fillText("HALCYON RHEOSTAT", 480, 200);
+      ctx.fillStyle = "#9cb4b1";
+      ctx.font = "12px Trebuchet MS";
+      ctx.fillText("A Moonlit Cove Salvage Control Game", 480, 234);
+      ctx.fillText("HTML5 Canvas · Procedural Web Audio · Vanilla JavaScript", 480, 272);
+    }
+    ctx.fillStyle = "rgba(136,193,177,.2)";
+    ctx.fillRect(390, 448, 180, 40);
+    ctx.strokeStyle = palette.glow;
+    ctx.strokeRect(390, 448, 180, 40);
+    ctx.fillStyle = "#f0dfb6";
+    ctx.font = "bold 12px Trebuchet MS";
+    ctx.fillText("BACK TO MENU (ESC)", 480, 473);
+    ctx.textAlign = "left";
   };
 
   Renderer.prototype.drawSelection = function (app, palette) {
