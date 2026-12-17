@@ -1,59 +1,81 @@
-# G1362: Halcyon Rheostat
+# Halcyon Rheostat
 
-A self-contained 2D platformer and salvage-control puzzle made with HTML5 Canvas,
-vanilla JavaScript, and procedurally generated Web Audio. No build step, framework,
-library, or external asset is required.
+**Halcyon Rheostat** is a 2D platformer and salvage-control puzzle-action game set in a moonlit cove. You play as a tidepool engineer running across coastal catwalks to tune dual rheostat stations, regulate conveyor belt speeds, vent excess steam pressure, and prevent salvage pods from colliding in the central junction.
 
-## Run
+## Game Concept
 
-Open `index.html` directly in a modern desktop browser. Click the canvas once if
-the browser requires a user gesture to enable sound.
+Two salvage belts (**Belt A** and **Belt B**) feed glass float pods toward a shared central junction. Each station's rheostat controls its belt's resistance:
+- **Higher resistance** slows the belt down but increases system pressure.
+- **Lower resistance** speeds the belt up and relieves pressure.
+- **Junction collisions** or **pressure crossing the redline** end the shift.
+
+## Main Features
+
+- **Main Menu & Navigation**: Interactive Play, Instructions, Settings, and Credits screens with keyboard and mouse support.
+- **30 Authored Phases across 5 Coastlines**: Progressive mechanics including heavy float glass, relief valves, drifting eddies, retreating ebb tides, moving spans, and sticky dials.
+- **Scoring & Star Ratings**: Real-time score calculation with delivery combo bonuses, time bonuses, and low-pressure bonuses.
+- **Achievements & Persistence**: LocalStorage save system for unlocked phases, best scores/stars, achievements, and audio/accessibility settings.
+- **Procedural Web Audio**: Synthesized sound effects (jump, dial, delivery, vent, warning, win/lose) and ambient moonlit cove background music with mute and volume controls.
+- **Interactive Tutorial & Accessibility**: Contextual tutorial prompts in Phase 1.1, keyboard navigation, high-contrast toggle (`H`), and responsive 16:9 cabinet layout.
+
+## Gameplay Instructions
+
+1. Select **Play** from the Main Menu and choose an unlocked coastline and phase.
+2. Run along the rock ledges and wooden spans to reach **Station A** (left) or **Station B** (right).
+3. Adjust resistance (`Q` / `E` or mouse wheel) so pods from opposite belts do not enter the central junction at the same time.
+4. Watch the central **Pressure Gauge**. When available, stand near the central relief valve and press `F` to vent steam.
+5. Deliver the target quota of salvage pods before time runs out or pressure hits the redline.
 
 ## Controls
 
-- **A / D** or **← / →** — move
-- **Space** or **W** — jump (jump buffering and coyote time are enabled)
-- **Q / E** — lower / raise resistance at the nearby station
-- **Mouse wheel** — adjust resistance at the nearby station
-- **Drag a station dial** — set resistance while standing beside that station
-- **F** — use the relief valve when standing beside it
-- **P / Esc** — pause or resume
-- **R** — restart the current phase
-- **M** — mute / unmute
-- **F2** — toggle the debug unlock for all phases
+| Action | Keys / Input |
+| :--- | :--- |
+| Move Left / Right | `A` / `D` or `Left` / `Right` Arrow |
+| Jump | `Space`, `W`, or `Up` Arrow |
+| Tune Nearby Rheostat | `Q` / `E`, `[` / `]`, or Mouse Wheel |
+| Vent Pressure | `F` (near central valve) |
+| Pause / Resume | `P` or `Esc` |
+| Restart Phase | `R` |
+| Toggle Sound | `M` |
+| Toggle High Contrast | `H` |
 
-## Play
+## Level Details
 
-Walk between the two brass stations and watch the junction forecast. A and B pods
-travel toward a shared merge; if pods from opposite belts occupy the junction
-together, the run ends. Deliver the phase quota before its timer expires.
+1. **Sheltered Cove** (Phases 1.1–1.6): Core movement, rheostat tuning, junction timing, and pressure gauge basics.
+2. **Rising Current** (Phases 2.1–2.6): Faster schedules, paired cargo, high rock ledges, heavy float glass, and the relief valve.
+3. **Drifting Eddies** (Phases 3.1–3.6): Swirling eddies that boost passing belts and push the engineer.
+4. **Ebb Tide** (Phases 4.1–4.6): Retreating waterline, slick stone, moving wooden span, sticky dials, and lower redlines.
+5. **Moon-Tide Finale** (Phases 5.1–5.6): High starting pressure, tight arrival windows, and the final salvage run.
 
-Resistance is adjustable from 0 to 1. Belt speed is `140 - 100 × resistance`
-pixels per second, eased over half a second. Pressure changes by
-`14 × (rA² + rB²) - 6` per second. Heavy pods add a pressure surge; the relief
-valve, when present, vents pressure. Crossing the phase redline or colliding pods
-ends the run. Eddies can boost belts and push the engineer; later phases add
-slippery ledges, a moving span, sticking stations, a falling tide, and a closing
-eddy at the final exit.
+## Technologies Used
 
-The campaign contains five coastlines with six authored, deterministic phases
-each. Phases unlock in order. Each completed phase awards one to three stars
-based on completion time and peak pressure; best times and stars are saved in
-`localStorage` when browser storage is available.
+- **HTML5 Canvas** for 2D rendering, particles, and UI overlays
+- **Vanilla JavaScript (ES5/ES6)** for game engine, physics, and state management
+- **Web Audio API** for procedural sound effects and ambient music
+- **CSS3** for responsive 16:9 cabinet framing
 
-## Implementation
+## Installation & How to Run
 
-- `config.js` — logical resolution, movement, belt, and pressure constants
-- `levels.js` — five level moods and all 30 authored phase schedules
-- `game.js` — fixed-step simulation, player physics, campaign, persistence, input
-- `render.js` — Canvas scenery, animation, HUD, menus, and phase overlays
-- `audio.js` — synthesized ambience and gameplay sounds
-- `style.css` — responsive 16:9 presentation
-- `index.html` — standalone page and classic script loading order
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/madesh77-coder/halcyon-rheostat.git
+   cd halcyon-rheostat
+   ```
+2. Open `index.html` directly in any modern web browser, or serve the folder with a local static server:
+   ```bash
+   npx serve .
+   ```
 
-The game uses a 960 × 540 logical canvas scaled to the window. The engine advances
-at a fixed 60 Hz and renders with `requestAnimationFrame`.
+## Project Folder Structure
 
-For a repeatable campaign check, open the browser developer console and run
-`runHalcyonSimulationTest()`. It simulates every phase at fixed 60 Hz, including
-walking to station B, adjusting its dial, walking back to A, and meeting the quota.
+```text
+halcyon-rheostat/
+├── index.html      # Main HTML entry point and canvas container
+├── style.css       # Responsive 16:9 cabinet styling and accessibility focus rules
+├── config.js       # Tunable physics, belt, pressure, and junction constants
+├── levels.js       # 5 coastlines and 30 deterministic phase definitions
+├── audio.js        # Procedural Web Audio SFX, ambience, and background music
+├── render.js       # Canvas 2D world, HUD, menu, and overlay renderer
+├── game.js         # Core GameEngine, CampaignApp, input, save, and achievements
+└── README.md       # Project documentation
+```
