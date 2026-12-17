@@ -463,6 +463,9 @@
         self.muted = !self.muted;
         self.audio.setMuted(self.muted);
         self.saveSettings();
+      } else if (key === "h") {
+        self.highContrast = !self.highContrast;
+        self.saveSettings();
       } else if (key === "f2") {
         self.debugUnlock = !self.debugUnlock;
       } else if (key === "r" && (self.state === "play" || self.state === "pause" || self.state === "lose" || self.state === "win")) {
