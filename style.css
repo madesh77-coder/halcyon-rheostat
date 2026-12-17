@@ -58,3 +58,9 @@ canvas {
 @media (max-aspect-ratio: 16 / 9) {
   .cabinet { width: min(100vw, 177.7778vh); }
 }
+
+@media (max-width: 640px) {
+  .cabinet { padding: 4px; }
+  .game-frame { border-radius: 5px; }
+  .caption { margin-top: 6px; letter-spacing: .14em; }
+}
