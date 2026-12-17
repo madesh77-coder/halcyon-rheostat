@@ -477,6 +477,7 @@
       } else if (key === "r" && (self.state === "play" || self.state === "pause" || self.state === "lose" || self.state === "win")) {
         self.startPhase(self.engine.phaseIndex);
       } else if ((key === "p" || key === "escape") && self.state === "play") {
+        self.pauseIndex = 0;
         self.state = "pause";
       } else if ((key === "p" || key === "escape") && self.state === "pause") {
         self.state = "play";
@@ -545,6 +546,7 @@
         } else if (self.state === "settings" && self.pointer.x >= 360 && self.pointer.x <= 600 && self.pointer.y >= 220 && self.pointer.y <= 260) {
           self.muted = !self.muted;
           self.audio.setMuted(self.muted);
+          self.saveSettings();
         }
       } else if (self.state === "pause") {
         if (self.pointer.x >= 380 && self.pointer.x <= 580) {
