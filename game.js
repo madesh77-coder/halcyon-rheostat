@@ -368,6 +368,8 @@
     this.unlocked = 0;
     this.debugUnlock = false;
     this.muted = false;
+    this.musicMuted = false;
+    this.highContrast = false;
     this.best = {};
     this.keys = Object.create(null);
     this.justPressed = Object.create(null);
@@ -376,6 +378,7 @@
     this.pointer = { x: 0, y: 0, down: false, dial: null };
     this.lastStarCount = 0;
     this.loadProgress();
+    this.loadSettings();
     this.renderer = new GameRenderer(this.ctx, this);
     this.bindInput();
     this.canvas.focus();
@@ -394,6 +397,34 @@
     } catch (error) {
       this.unlocked = 0;
       this.best = {};
+    }
+  };
+
+  CampaignApp.prototype.loadSettings = function () {
+    try {
+      var raw = root.localStorage.getItem("halcyon-rheostat-settings");
+      if (raw) {
+        var s = JSON.parse(raw);
+        this.muted = !!s.muted;
+        this.musicMuted = !!s.musicMuted;
+        this.highContrast = !!s.highContrast;
+        this.audio.setMuted(this.muted);
+        this.audio.setMusicMuted(this.musicMuted);
+      }
+    } catch (error) {
+      // Ignore storage errors
+    }
+  };
+
+  CampaignApp.prototype.saveSettings = function () {
+    try {
+      root.localStorage.setItem("halcyon-rheostat-settings", JSON.stringify({
+        muted: this.muted,
+        musicMuted: this.musicMuted,
+        highContrast: this.highContrast
+      }));
+    } catch (error) {
+      // Ignore storage errors
     }
   };
 
@@ -416,6 +447,7 @@
       if (key === "m") {
         self.muted = !self.muted;
         self.audio.setMuted(self.muted);
+        self.saveSettings();
       } else if (key === "f2") {
         self.debugUnlock = !self.debugUnlock;
       } else if (key === "r" && (self.state === "play" || self.state === "pause" || self.state === "lose" || self.state === "win")) {
