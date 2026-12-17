@@ -303,18 +303,23 @@
     this.elapsed += dt;
     this.ventFlash = Math.max(0, this.ventFlash - dt);
     this.shake = Math.max(0, this.shake - dt);
-    this.steam = this.steam.filter(function (particle) {
-      particle.life -= dt;
-      particle.y -= 32 * dt;
-      return particle.life > 0;
-    });
-    this.shards = this.shards.filter(function (shard) {
-      shard.life -= dt;
-      shard.x += shard.vx * dt;
-      shard.y += shard.vy * dt;
-      shard.vy += 360 * dt;
-      return shard.life > 0;
-    });
+    if (this.steam.length) {
+      this.steam = this.steam.filter(function (particle) {
+        particle.life -= dt;
+        particle.y -= 32 * dt;
+        return particle.life > 0;
+      });
+    }
+    if (this.shards.length) {
+      if (this.shards.length > 48) this.shards.length = 48;
+      this.shards = this.shards.filter(function (shard) {
+        shard.life -= dt;
+        shard.x += shard.vx * dt;
+        shard.y += shard.vy * dt;
+        shard.vy += 360 * dt;
+        return shard.life > 0;
+      });
+    }
 
     this.updatePlayer(input, dt);
     this.spawnPods();
