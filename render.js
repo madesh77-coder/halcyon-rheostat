@@ -477,7 +477,8 @@
     var ctx = this.ctx;
     var p = engine.player;
     var x = p.x + CONFIG.playerWidth / 2;
-    var y = p.y;
+    var idleBob = (p.onGround && Math.abs(p.vx) < 10) ? Math.sin(engine.time * 3.2) * 1.1 : 0;
+    var y = p.y + idleBob;
     var step = p.onGround ? Math.sin(p.walkCycle) * Math.min(5, Math.abs(p.vx) / 35) : -3;
     ctx.save();
     ctx.translate(x, y);
