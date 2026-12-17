@@ -25,6 +25,7 @@
     this.time = 0;
     this.elapsed = 0;
     this.delivered = 0;
+    this.score = 0;
     this.combo = 0;
     this.maxCombo = 0;
     this.objectiveNotice = "";
@@ -259,6 +260,7 @@
         this.pods.splice(i, 1);
         this.delivered++;
         this.combo++;
+        this.score += 100 + Math.min(5, this.combo - 1) * 25;
         if (this.combo > this.maxCombo) this.maxCombo = this.combo;
         var half = Math.ceil(this.phase.quota / 2);
         if (this.delivered === half && half < this.phase.quota) {
@@ -569,10 +571,13 @@
   CampaignApp.prototype.finishWin = function () {
     var index = this.engine.phaseIndex;
     var stars = this.computeStars();
+    var timeBonus = Math.max(0, Math.round((this.engine.phase.duration - this.engine.time) * 15));
+    var pressureBonus = Math.max(0, Math.round((100 - this.engine.peakPressure) * 4));
+    this.engine.score += timeBonus + pressureBonus;
     this.lastStarCount = stars;
     var old = this.best[PHASES[index].id];
-    if (!old || stars > old.stars || (stars === old.stars && this.engine.time < old.time)) {
-      this.best[PHASES[index].id] = { stars: stars, time: this.engine.time };
+    if (!old || stars > old.stars || (stars === old.stars && this.engine.score > (old.score || 0))) {
+      this.best[PHASES[index].id] = { stars: stars, time: this.engine.time, score: this.engine.score };
     }
     this.unlocked = Math.max(this.unlocked, Math.min(PHASES.length - 1, index + 1));
     this.saveProgress();
