@@ -15,8 +15,20 @@
 
   function GameEngine(audio) {
     this.audio = audio;
+    this.listeners = Object.create(null);
     this.reset(0);
   }
+
+  GameEngine.prototype.on = function (event, fn) {
+    if (!this.listeners[event]) this.listeners[event] = [];
+    this.listeners[event].push(fn);
+  };
+
+  GameEngine.prototype.emit = function (event, payload) {
+    var list = this.listeners[event];
+    if (!list) return;
+    for (var i = 0; i < list.length; i++) list[i](payload);
+  };
 
   GameEngine.prototype.reset = function (phaseIndex) {
     this.phaseIndex = phaseIndex;
@@ -274,6 +286,7 @@
           this.pressure = Math.max(0, this.pressure - 1.2);
         }
         this.audio.event("delivery");
+        this.emit("delivery", { delivered: this.delivered, quota: this.phase.quota, combo: this.combo, score: this.score });
       }
     }
     if (hasA && hasB) this.fail("Pods from belts A and B collided in the junction.");
