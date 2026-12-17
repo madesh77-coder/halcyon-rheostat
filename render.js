@@ -315,8 +315,8 @@
         ctx.lineTo(platform.x, platform.y + platform.h + 12);
         ctx.closePath();
         ctx.fill();
-        ctx.strokeStyle = "rgba(201,211,183,.55)";
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = engine.features.slippery ? "rgba(138,224,212,.72)" : "rgba(201,211,183,.55)";
+        ctx.lineWidth = engine.features.slippery ? 2.5 : 2;
         ctx.beginPath();
         ctx.moveTo(platform.x + 8, platform.y + 2);
         ctx.lineTo(platform.x + platform.w - 10, platform.y + 2);
