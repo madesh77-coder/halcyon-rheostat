@@ -306,6 +306,7 @@
     var pressureDelta = CONFIG.pressureRateFactor *
       (this.resistance.A * this.resistance.A + this.resistance.B * this.resistance.B) -
       CONFIG.pressureRelief;
+    if (pressureDelta > 0) pressureDelta *= (1 + this.phase.level * 0.06);
     this.pressure = Math.max(0, Math.min(100, this.pressure + pressureDelta * dt));
     this.peakPressure = Math.max(this.peakPressure, this.pressure);
     if (this.pressure >= this.phase.redline) {
