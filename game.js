@@ -371,6 +371,8 @@
     this.musicMuted = false;
     this.highContrast = false;
     this.best = {};
+    this.achievements = {};
+    this.totalDelivered = 0;
     this.keys = Object.create(null);
     this.justPressed = Object.create(null);
     this.lastFrame = 0;
@@ -393,10 +395,14 @@
         var data = JSON.parse(saved);
         if (typeof data.unlocked === "number") this.unlocked = Math.max(0, Math.min(PHASES.length - 1, data.unlocked));
         if (data.best && typeof data.best === "object") this.best = data.best;
+        if (data.achievements && typeof data.achievements === "object") this.achievements = data.achievements;
+        if (typeof data.totalDelivered === "number") this.totalDelivered = Math.max(0, data.totalDelivered);
       }
     } catch (error) {
       this.unlocked = 0;
       this.best = {};
+    this.achievements = {};
+    this.totalDelivered = 0;
     }
   };
 
@@ -430,7 +436,12 @@
 
   CampaignApp.prototype.saveProgress = function () {
     try {
-      root.localStorage.setItem("halcyon-rheostat-save", JSON.stringify({ unlocked: this.unlocked, best: this.best }));
+      root.localStorage.setItem("halcyon-rheostat-save", JSON.stringify({
+        unlocked: this.unlocked,
+        best: this.best,
+        achievements: this.achievements,
+        totalDelivered: this.totalDelivered
+      }));
     } catch (error) {
       // Play remains available if storage is disabled or full.
     }
