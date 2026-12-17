@@ -180,6 +180,9 @@
       player.jumpBuffer = 0;
       this.audio.event("jump");
     }
+    if (!input.jumpHeld && player.vy < -140) {
+      player.vy *= Math.pow(0.55, dt * 12);
+    }
 
     if (features.eddyPush) {
       this.eddyLocations().forEach(function (eddy) {
@@ -386,9 +389,9 @@
         self.state = "pause";
       } else if ((key === "p" || key === "escape") && self.state === "pause") {
         self.state = "play";
-      } else if (self.state === "play" && (key === "q" || key === "e")) {
+      } else if (self.state === "play" && (key === "q" || key === "e" || key === "[" || key === "]")) {
         var station = self.engine.nearestStation();
-        if (station) self.engine.changeResistance(station, key === "e" ? CONFIG.resistanceStep : -CONFIG.resistanceStep);
+        if (station) self.engine.changeResistance(station, (key === "e" || key === "]") ? CONFIG.resistanceStep : -CONFIG.resistanceStep);
       } else if (self.state === "play" && key === "f") {
         self.engine.ventPressure();
       } else if (self.state !== "play" && self.state !== "pause" && self.state !== "title" && key === "escape") {
@@ -582,7 +585,8 @@
       var input = {
         left: this.keys.a || this.keys.arrowleft,
         right: this.keys.d || this.keys.arrowright,
-        jumpPressed: this.justPressed[" "] || this.justPressed.w || this.justPressed.arrowup
+        jumpPressed: this.justPressed[" "] || this.justPressed.w || this.justPressed.arrowup,
+        jumpHeld: !!(this.keys[" "] || this.keys.w || this.keys.arrowup)
       };
       while (this.accumulator >= CONFIG.fixedStep) {
         this.engine.step(input, CONFIG.fixedStep);
