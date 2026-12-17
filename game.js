@@ -25,6 +25,8 @@
     this.time = 0;
     this.elapsed = 0;
     this.delivered = 0;
+    this.combo = 0;
+    this.maxCombo = 0;
     this.pressure = this.features.pressureStart || CONFIG.initialPressure;
     this.peakPressure = this.pressure;
     this.resistance = { A: CONFIG.initialResistance, B: CONFIG.initialResistance };
@@ -249,6 +251,11 @@
       if ((pod.belt === "A" && pod.x >= CONFIG.deliverAX) || (pod.belt === "B" && pod.x <= CONFIG.deliverBX)) {
         this.pods.splice(i, 1);
         this.delivered++;
+        this.combo++;
+        if (this.combo > this.maxCombo) this.maxCombo = this.combo;
+        if (this.pressure < CONFIG.warningPressure) {
+          this.pressure = Math.max(0, this.pressure - 1.2);
+        }
         this.audio.event("delivery");
       }
     }
