@@ -70,6 +70,17 @@
     this.drawStars();
     this.drawCliffs(palette);
     this.drawWater(palette, features.ebb ? Math.min(1, engine.time / phase.duration) : 0);
+    var beam = ctx.createLinearGradient(754, 150, 754, 470);
+    beam.addColorStop(0, "rgba(228,242,226,.06)");
+    beam.addColorStop(1, "rgba(228,242,226,0)");
+    ctx.fillStyle = beam;
+    ctx.beginPath();
+    ctx.moveTo(720, 148);
+    ctx.lineTo(788, 148);
+    ctx.lineTo(848, 470);
+    ctx.lineTo(660, 470);
+    ctx.closePath();
+    ctx.fill();
     this.drawSeaweed(palette);
     this.drawBelts(engine, palette);
     this.drawEddies(engine, palette);
