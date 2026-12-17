@@ -201,8 +201,8 @@
     var newBottom = player.y + CONFIG.playerHeight;
     for (var i = 0; i < this.platforms.length; i++) {
       var platform = this.platforms[i];
-      var overlaps = player.x + CONFIG.playerWidth > platform.x && player.x < platform.x + platform.w;
-      if (overlaps && player.vy >= 0 && oldBottom <= platform.y + 8 && newBottom >= platform.y) {
+      var overlaps = player.x + CONFIG.playerWidth - 2 > platform.x && player.x + 2 < platform.x + platform.w;
+      if (overlaps && player.vy >= 0 && oldBottom <= platform.y + 10 && newBottom >= platform.y) {
         player.y = platform.y - CONFIG.playerHeight;
         player.vy = 0;
         player.onGround = true;
